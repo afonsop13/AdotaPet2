@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar animal — AdotaPet</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="cabecalho">
+        <div class="cabecalho__conteudo">
+            <a href="index.html" class="cabecalho__logo">
+                <span class="cabecalho__logo-icone" aria-hidden="true">🐾</span>
+                AdotaPet
+            </a>
+
+            <nav class="cabecalho__nav" aria-label="Navegação principal">
+                <a href="index.html" class="cabecalho__link cabecalho__link--ativo">Animais</a>
+                <a href="cadastro.html" class="cabecalho__link">Cadastrar animal</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="conteudo">
+        <section class="secao-intro">
+            <h1 class="secao-intro__titulo">Editar animal</h1>
+            <p class="secao-intro__texto">
+                Atualize os dados abaixo e salve as alterações.
+            </p>
+        </section>
+
+        <p id="mensagemCarregando" class="mensagem-estado">Carregando dados do animal...</p>
+
+        <p id="mensagemErroCarregamento" class="mensagem-estado mensagem-estado--erro" hidden>
+            Não foi possível carregar os dados deste animal. Verifique se o link está correto.
+        </p>
+
+        <form id="formularioEditar" class="formulario" novalidate hidden>
+
+            <input type="hidden" id="animalId" name="id">
+
+            <div class="formulario__campo">
+                <label for="nome">Nome *</label>
+                <input type="text" id="nome" name="nome" maxlength="100" required>
+            </div>
+
+            <div class="formulario__campo">
+                <label for="especie">Espécie *</label>
+                <select id="especie" name="especie" required>
+                    <option value="">Selecione...</option>
+                    <option value="Cachorro">Cachorro</option>
+                    <option value="Gato">Gato</option>
+                    <option value="Outro">Outro</option>
+                </select>
+            </div>
+
+            <div class="formulario__campo">
+                <label for="raca">Raça</label>
+                <input type="text" id="raca" name="raca" maxlength="80" placeholder="Ex: Vira-lata">
+            </div>
+
+            <div class="formulario__campo">
+                <label for="cor">Cor</label>
+                <input type="text" id="cor" name="cor" maxlength="50" placeholder="Ex: Caramelo">
+            </div>
+
+            <div class="formulario__campo">
+                <label for="sexo">Sexo *</label>
+                <select id="sexo" name="sexo" required>
+                    <option value="">Selecione...</option>
+                    <option value="Macho">Macho</option>
+                    <option value="Femea">Fêmea</option>
+                </select>
+            </div>
+
+            <div class="formulario__campo">
+                <label for="faseVida">Fase de vida *</label>
+                <select id="faseVida" name="fase_vida" required>
+                    <option value="">Selecione...</option>
+                    <option value="Filhote">Filhote</option>
+                    <option value="Adulto">Adulto</option>
+                    <option value="Idoso">Idoso</option>
+                </select>
+            </div>
+
+            <div class="formulario__campo">
+                <label for="status">Status da adoção *</label>
+                <select id="status" name="status" required>
+                    <option value="">Selecione...</option>
+                    <option value="Disponivel">Disponível</option>
+                    <option value="Em processo">Em processo</option>
+                    <option value="Adotado">Adotado</option>
+                </select>
+            </div>
+
+            <div class="formulario__campo">
+                <label for="contato">Contato *</label>
+                <input type="text" id="contato" name="contato" maxlength="120"
+                       placeholder="Telefone, e-mail ou rede social" required>
+            </div>
+
+            <div class="formulario__campo formulario__campo--largura-total">
+                <label for="foto">URL da foto</label>
+                <input type="url" id="foto" name="foto" placeholder="https://...">
+            </div>
+
+            <div class="formulario__campo formulario__campo-checkbox">
+                <input type="checkbox" id="castrado" name="castrado">
+                <label for="castrado">Castrado</label>
+            </div>
+
+            <div class="formulario__campo formulario__campo-checkbox">
+                <input type="checkbox" id="vacinado" name="vacinado">
+                <label for="vacinado">Vacinado</label>
+            </div>
+
+            <p id="mensagemFormulario" class="formulario__mensagem formulario__campo--largura-total" hidden></p>
+
+            <div class="formulario__acoes formulario__campo--largura-total">
+                <button type="submit" class="botao botao--primario botao--bloco" id="botaoSalvar">
+                    Salvar alterações
+                </button>
+                <a href="index.html" class="botao botao--secundario botao--bloco">Cancelar</a>
+            </div>
+
+        </form>
+    </main>
+
+    <footer class="rodape">
+        <p>AdotaPet — Projeto acadêmico de gerenciamento de adoção de animais.</p>
+    </footer>
+
+    <script src="js/editar.js"></script>
+</body>
+</html>

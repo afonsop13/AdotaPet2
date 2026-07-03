@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do animal — AdotaPet</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="cabecalho">
+        <div class="cabecalho__conteudo">
+            <a href="index.html" class="cabecalho__logo">
+                <span class="cabecalho__logo-icone" aria-hidden="true">🐾</span>
+                AdotaPet
+            </a>
+
+            <nav class="cabecalho__nav" aria-label="Navegação principal">
+                <a href="index.html" class="cabecalho__link cabecalho__link--ativo">Animais</a>
+                <a href="cadastro.html" class="cabecalho__link">Cadastrar animal</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="conteudo">
+
+        <p id="mensagemCarregando" class="mensagem-estado">Carregando dados do animal...</p>
+
+        <p id="mensagemErro" class="mensagem-estado mensagem-estado--erro" hidden>
+            Não foi possível carregar este animal. Verifique se o link está correto.
+        </p>
+
+        <article id="detalheAnimal" class="detalhe-animal" hidden>
+            <img id="animalFoto" class="detalhe-animal__foto" src="" alt="">
+
+            <div class="detalhe-animal__corpo">
+                <div class="card__status" id="animalStatus" style="position: static; display: inline-block; margin-bottom: 0.75rem;"></div>
+
+                <h1 id="animalNome" class="detalhe-animal__nome"></h1>
+                <p id="animalEspecieRaca" class="secao-intro__texto"></p>
+
+                <div class="detalhe-animal__grade">
+                    <div class="detalhe-animal__item">
+                        <span>Sexo</span>
+                        <strong id="animalSexo"></strong>
+                    </div>
+                    <div class="detalhe-animal__item">
+                        <span>Fase de vida</span>
+                        <strong id="animalFaseVida"></strong>
+                    </div>
+                    <div class="detalhe-animal__item">
+                        <span>Cor</span>
+                        <strong id="animalCor"></strong>
+                    </div>
+                    <div class="detalhe-animal__item">
+                        <span>Castrado</span>
+                        <strong id="animalCastrado"></strong>
+                    </div>
+                    <div class="detalhe-animal__item">
+                        <span>Vacinado</span>
+                        <strong id="animalVacinado"></strong>
+                    </div>
+                    <div class="detalhe-animal__item">
+                        <span>Contato</span>
+                        <strong id="animalContato"></strong>
+                    </div>
+                </div>
+
+                <div class="formulario__acoes">
+                    <a href="index.html" id="linkEditar" class="botao botao--secundario">Editar</a>
+                    <button type="button" id="botaoExcluir" class="botao botao--perigo">Excluir</button>
+                    <a href="index.html" class="botao botao--secundario">Voltar à lista</a>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <footer class="rodape">
+        <p>AdotaPet — Projeto acadêmico de gerenciamento de adoção de animais.</p>
+    </footer>
+
+    <script src="js/detalhes.js"></script>
+</body>
+</html>

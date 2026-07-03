@@ -1,0 +1,507 @@
+/* ============================================================
+   style.css
+   Folha de estilos do sistema AdotaPet.
+   Compartilhada entre index.html, cadastro.html, editar.html e
+   detalhes.html.
+   ============================================================ */
+
+/* ---------- 1. Variaveis globais (design tokens) ---------- */
+
+:root {
+    /* Paleta de cores */
+    --cor-primaria: #1F7A5C;         /* verde principal */
+    --cor-primaria-escura: #17593F;
+    --cor-secundaria: #0EA5C4;       /* azul-claro */
+    --cor-secundaria-escura: #0B7F98;
+    --cor-alerta: #E8B34C;           /* ambar - status "Em processo" */
+    --cor-neutra: #8C97A6;           /* cinza - status "Adotado" */
+    --cor-erro: #D14343;
+
+    --cor-fundo: #F6FAF8;
+    --cor-fundo-card: #FFFFFF;
+    --cor-texto: #1C2521;
+    --cor-texto-suave: #5B6B63;
+    --cor-borda: #DCE7E1;
+
+    /* Tipografia */
+    --fonte-titulo: "Fredoka", sans-serif;
+    --fonte-corpo: "Inter", sans-serif;
+
+    /* Espacamento e formas */
+    --raio-card: 18px;
+    --raio-botao: 10px;
+    --sombra-card: 0 4px 14px rgba(28, 37, 33, 0.08);
+    --sombra-card-hover: 0 8px 22px rgba(28, 37, 33, 0.14);
+}
+
+/* ---------- 2. Reset basico ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fonte-corpo);
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.5;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* Respeita a preferencia do usuario por reduzir animacoes */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ---------- 3. Cabecalho ---------- */
+
+.cabecalho {
+    background-color: var(--cor-fundo-card);
+    border-bottom: 1px solid var(--cor-borda);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.cabecalho__conteudo {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.cabecalho__logo {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: 1.4rem;
+    color: var(--cor-primaria-escura);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.cabecalho__logo-icone {
+    font-size: 1.5rem;
+}
+
+.cabecalho__nav {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.cabecalho__link {
+    font-weight: 500;
+    color: var(--cor-texto-suave);
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.cabecalho__link:hover,
+.cabecalho__link--ativo {
+    color: var(--cor-primaria-escura);
+    border-bottom-color: var(--cor-primaria);
+}
+
+/* ---------- 4. Layout geral do conteudo ---------- */
+
+.conteudo {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+}
+
+.rodape {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--cor-texto-suave);
+    font-size: 0.85rem;
+}
+
+/* ---------- 5. Secao de introducao ---------- */
+
+.secao-intro {
+    margin-bottom: 2rem;
+}
+
+.secao-intro__titulo {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: clamp(1.6rem, 4vw, 2.3rem);
+    color: var(--cor-primaria-escura);
+    margin-bottom: 0.4rem;
+}
+
+.secao-intro__texto {
+    color: var(--cor-texto-suave);
+    font-size: 1.05rem;
+}
+
+/* ---------- 6. Filtros ---------- */
+
+.filtros {
+    background-color: var(--cor-fundo-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-card);
+    padding: 1.25rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.filtros__campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.filtros__campo label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--cor-texto-suave);
+}
+
+.filtros__campo input,
+.filtros__campo select {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-botao);
+    font-family: inherit;
+    font-size: 0.95rem;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+.filtros__campo input:focus,
+.filtros__campo select:focus {
+    outline: 2px solid var(--cor-secundaria);
+    outline-offset: 1px;
+}
+
+@media (min-width: 700px) {
+    .filtros {
+        grid-template-columns: repeat(4, 1fr) auto;
+        align-items: end;
+    }
+}
+
+/* ---------- 7. Botoes ---------- */
+
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.65rem 1.1rem;
+    border-radius: var(--raio-botao);
+    border: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: transform 0.1s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.botao:focus-visible {
+    outline: 2px solid var(--cor-secundaria-escura);
+    outline-offset: 2px;
+}
+
+.botao--primario {
+    background-color: var(--cor-primaria);
+    color: #FFFFFF;
+}
+
+.botao--primario:hover {
+    background-color: var(--cor-primaria-escura);
+}
+
+.botao--secundario {
+    background-color: transparent;
+    color: var(--cor-texto-suave);
+    border: 1px solid var(--cor-borda);
+}
+
+.botao--secundario:hover {
+    border-color: var(--cor-secundaria);
+    color: var(--cor-secundaria-escura);
+}
+
+.botao--perigo {
+    background-color: transparent;
+    color: var(--cor-erro);
+    border: 1px solid var(--cor-erro);
+}
+
+.botao--perigo:hover {
+    background-color: var(--cor-erro);
+    color: #FFFFFF;
+}
+
+.botao--bloco {
+    width: 100%;
+}
+
+/* ---------- 8. Mensagens de estado (carregando / vazio / erro) ---------- */
+
+.mensagem-estado {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--cor-texto-suave);
+    font-size: 1rem;
+}
+
+.mensagem-estado--erro {
+    color: var(--cor-erro);
+}
+
+/* ---------- 9. Lista e cards de animais ---------- */
+
+.lista-animais {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background-color: var(--cor-fundo-card);
+    border-radius: var(--raio-card);
+    overflow: hidden;
+    box-shadow: var(--sombra-card);
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: var(--sombra-card-hover);
+    transform: translateY(-2px);
+}
+
+.card__foto-container {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background-color: var(--cor-borda);
+}
+
+.card__foto {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card__status {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    background-color: var(--cor-primaria);
+}
+
+.card__status--em-processo {
+    background-color: var(--cor-alerta);
+    color: var(--cor-texto);
+}
+
+.card__status--adotado {
+    background-color: var(--cor-neutra);
+}
+
+.card__corpo {
+    padding: 1rem 1.1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    flex-grow: 1;
+}
+
+.card__nome {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--cor-texto);
+}
+
+.card__detalhe {
+    font-size: 0.88rem;
+    color: var(--cor-texto-suave);
+}
+
+.card__acoes {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0 1.1rem 1.1rem;
+}
+
+.card__acoes .botao {
+    flex: 1;
+    padding: 0.5rem 0.6rem;
+    font-size: 0.82rem;
+}
+
+/* ---------- 10. Formularios (cadastro / edicao) ---------- */
+
+.formulario {
+    background-color: var(--cor-fundo-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-card);
+    padding: 1.75rem;
+    max-width: 640px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+}
+
+@media (min-width: 640px) {
+    .formulario {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .formulario__campo--largura-total {
+        grid-column: 1 / -1;
+    }
+}
+
+.formulario__campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.formulario__campo label {
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+.formulario__campo input,
+.formulario__campo select,
+.formulario__campo textarea {
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-botao);
+    font-family: inherit;
+    font-size: 0.95rem;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+.formulario__campo input:focus,
+.formulario__campo select:focus,
+.formulario__campo textarea:focus {
+    outline: 2px solid var(--cor-secundaria);
+    outline-offset: 1px;
+}
+
+.formulario__campo-checkbox {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.formulario__campo-checkbox input {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.formulario__erro {
+    color: var(--cor-erro);
+    font-size: 0.82rem;
+    min-height: 1.1em;
+}
+
+.formulario__acoes {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.formulario__mensagem {
+    padding: 0.8rem 1rem;
+    border-radius: var(--raio-botao);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.formulario__mensagem--sucesso {
+    background-color: rgba(31, 122, 92, 0.12);
+    color: var(--cor-primaria-escura);
+}
+
+.formulario__mensagem--erro {
+    background-color: rgba(209, 67, 67, 0.1);
+    color: var(--cor-erro);
+}
+
+/* ---------- 11. Pagina de detalhes ---------- */
+
+.detalhe-animal {
+    background-color: var(--cor-fundo-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-card);
+    overflow: hidden;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.detalhe-animal__foto {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background-color: var(--cor-borda);
+}
+
+.detalhe-animal__corpo {
+    padding: 1.75rem;
+}
+
+.detalhe-animal__nome {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: 1.8rem;
+    color: var(--cor-primaria-escura);
+    margin-bottom: 0.25rem;
+}
+
+.detalhe-animal__grade {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem;
+    margin: 1.5rem 0;
+}
+
+.detalhe-animal__item span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--cor-texto-suave);
+}
+
+.detalhe-animal__item strong {
+    font-size: 1rem;
+}

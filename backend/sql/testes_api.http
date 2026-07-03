@@ -1,0 +1,129 @@
+### ============================================================
+### testes_api.http
+###
+### Exemplos de requisicoes para testar manualmente a API do
+### AdotaPet. Requer a extensao "REST Client" (VS Code) ou similar.
+### Antes de usar, garanta que o servidor Flask esteja rodando:
+###     python app.py
+### ============================================================
+
+@baseUrl = http://127.0.0.1:5000
+
+
+### 1. Listar todos os animais (deve retornar [] se o banco estiver vazio)
+GET {{baseUrl}}/animais
+
+
+### 2. Cadastrar um novo animal (CREATE)
+POST {{baseUrl}}/animais
+Content-Type: application/json
+
+{
+  "nome": "Rex",
+  "especie": "Cachorro",
+  "raca": "Vira-lata",
+  "sexo": "Macho",
+  "fase_vida": "Adulto",
+  "cor": "Caramelo",
+  "castrado": true,
+  "vacinado": true,
+  "contato": "(86) 99999-0000",
+  "foto": "https://exemplo.com/fotos/rex.jpg",
+  "status": "Disponivel"
+}
+
+
+### 3. Cadastrar um segundo animal, para termos mais de um registro
+POST {{baseUrl}}/animais
+Content-Type: application/json
+
+{
+  "nome": "Mia",
+  "especie": "Gato",
+  "raca": "Siames",
+  "sexo": "Femea",
+  "fase_vida": "Filhote",
+  "cor": "Branca",
+  "castrado": false,
+  "vacinado": true,
+  "contato": "(86) 98888-1111",
+  "foto": "",
+  "status": "Disponivel"
+}
+
+
+### 4. Buscar um animal especifico por id (troque "1" pelo id retornado no passo 2)
+GET {{baseUrl}}/animais/1
+
+
+### 5. Buscar um animal que nao existe (deve retornar 404)
+GET {{baseUrl}}/animais/9999
+
+
+### 6. Filtrar animais por especie
+GET {{baseUrl}}/animais?especie=Cachorro
+
+
+### 7. Filtrar animais por status
+GET {{baseUrl}}/animais?status=Disponivel
+
+
+### 8. Pesquisar animais por nome (busca parcial, case-insensitive)
+GET {{baseUrl}}/animais?nome=re
+
+
+### 9. Atualizar um animal existente (UPDATE) - troque "1" pelo id real
+PUT {{baseUrl}}/animais/1
+Content-Type: application/json
+
+{
+  "nome": "Rex",
+  "especie": "Cachorro",
+  "raca": "Vira-lata",
+  "sexo": "Macho",
+  "fase_vida": "Adulto",
+  "cor": "Caramelo",
+  "castrado": true,
+  "vacinado": true,
+  "contato": "(86) 99999-0000",
+  "foto": "https://exemplo.com/fotos/rex.jpg",
+  "status": "Em processo"
+}
+
+
+### 10. Tentar cadastrar um animal com dados invalidos (deve retornar 400)
+POST {{baseUrl}}/animais
+Content-Type: application/json
+
+{
+  "nome": "",
+  "especie": "Cachorro"
+}
+
+
+### 11. Tentar atualizar um animal que nao existe (deve retornar 404)
+PUT {{baseUrl}}/animais/9999
+Content-Type: application/json
+
+{
+  "nome": "Fantasma",
+  "especie": "Cachorro",
+  "sexo": "Macho",
+  "fase_vida": "Adulto",
+  "castrado": true,
+  "vacinado": true,
+  "contato": "teste",
+  "status": "Disponivel"
+}
+
+
+### 12. Excluir um animal (DELETE) - troque "2" pelo id real
+DELETE {{baseUrl}}/animais/2
+
+
+### 13. Tentar excluir novamente o mesmo id (deve retornar 404, ja foi excluido)
+DELETE {{baseUrl}}/animais/2
+
+
+### 14. Testar uma rota que nao existe (deve retornar 404 com JSON)
+GET {{baseUrl}}/rota-que-nao-existe
